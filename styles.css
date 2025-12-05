@@ -1,0 +1,311 @@
+:root{
+  --bg:#0b1120;
+  --card:#020617;
+  --accent:#7c3aed;
+  --muted:#94a3b8;
+  --border:#1e293b;
+  --text:#e2e8f0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+/* ✅ EVITA QUE CAPAS INVISIBLES BLOQUEEN CLICS */
+body, html{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  position:relative;
+  overflow-x:hidden;
+  pointer-events:auto;
+}
+
+/* ===== HEADER ===== */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:9999; /* ✅ ASEGURA QUE ESTÉ POR ENCIMA */
+  background:rgba(15,23,42,.92);
+  backdrop-filter:blur(16px);
+  padding:10px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  pointer-events:auto;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  position:relative;
+  z-index:10000;  /* ✅ FUERZA CLICK */
+  pointer-events:auto;
+}
+
+/* ✅ LOGO COMPLETAMENTE CLICKEABLE */
+.brand img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  cursor:pointer;          /* ✅ MANO */
+  pointer-events:auto;    /* ✅ HABILITA CLICK */
+  z-index:10001;
+}
+
+/* ✅ BOTÓN LOGOUT */
+.logout-btn{
+  background:#dc2626;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+  pointer-events:auto;
+  z-index:10001;
+}
+
+/* ===== CONTENEDOR GENERAL ===== */
+.container{
+  padding:16px;
+  display:grid;
+  gap:24px;
+}
+
+/* ===== CATÁLOGO ===== */
+.catalogo{
+  background:#020617;
+  padding:16px;
+  border-radius:16px;
+  border:1px solid var(--border);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:12px;
+}
+
+.card{
+  background:#020617;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid rgba(148,163,184,.3);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.card button{
+  border:none;
+  padding:8px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.copy{ background:#2563eb; color:white; }
+.del{ background:#dc2626; color:white; }
+
+/* ===== FACTURA ===== */
+.facturas{
+  background:#020617;
+  padding:16px;
+  border-radius:16px;
+  border:1px solid var(--border);
+}
+
+.factura-form{
+  display:grid;
+  gap:12px;
+}
+
+.factura-form input,
+.factura-form textarea,
+.factura-form select{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:rgba(15,23,42,.9);
+  color:white;
+}
+
+.factura-form h3{
+  margin-top:12px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:6px;
+}
+
+.actions{
+  margin-top:10px;
+}
+
+.actions button{
+  width:100%;
+  padding:12px;
+  background:#4f46e5;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.meta{
+  margin-top:8px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* ===== PREVIEW FACTURA ===== */
+.preview-area{
+  margin-top:18px;
+}
+
+.invoice-card{
+  background:white;
+  color:black;
+  padding:18px;
+  border-radius:12px;
+  max-width:420px;
+  margin:auto;
+  border:1px solid #999;
+}
+
+.invoice-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.invoice-header img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+
+/* ===== SELLO ===== */
+#sello-img{
+  width:120px;
+  margin-top:10px;
+  opacity:0.9;
+}
+
+/* ============================= */
+/* ✅ BOTÓN + FUNCIONAL          */
+/* ============================= */
+
+.plus-btn{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  width:56px;
+  height:56px;
+  border-radius:999px;
+  font-size:30px;
+  background:#4f46e5;
+  color:white;
+  border:none;
+  cursor:pointer;
+  z-index:999999;
+  pointer-events:auto;
+}
+
+/* ============================= */
+/* ✅ PANEL DE OBRAS FUNCIONAL   */
+/* ============================= */
+
+.panel{
+  position:fixed;
+  inset:0;
+  background:rgba(10,10,20,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:999998;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+
+.panel.activo{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.panel-content{
+  background:#020617;
+  width:100%;
+  max-width:600px;
+  border-radius:18px;
+  padding:18px;
+  max-height:90vh;
+  overflow:auto;
+}
+
+.panel-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+#close-panel{
+  background:#dc2626;
+  color:white;
+  border:none;
+  padding:6px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* ===== PREVIEW IMAGEN PANEL ===== */
+#preview-img-wrap{
+  width:100%;
+  max-height:220px;
+  overflow:hidden;
+  border-radius:12px;
+  border:1px dashed #475569;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#020617;
+}
+
+#preview-img-wrap img{
+  max-width:100%;
+  max-height:200px;
+  object-fit:contain;
+  border-radius:10px;
+}
+
+/* ===== FORMULARIO OBRA ===== */
+.obra-form{
+  display:grid;
+  gap:12px;
+}
+
+/* ===== UTILIDADES ===== */
+.hidden{
+  display:none;
+}
+
+/* ✅ RESPONSIVE */
+@media (min-width: 768px){
+  .container{
+    grid-template-columns:1fr 1fr;
+  }
+}

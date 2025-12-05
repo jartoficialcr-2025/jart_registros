@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JART Registros</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ====== FIREBASE CDN ====== -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+  <!-- ====== PDF & CANVAS ====== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="./assets/logo.png" alt="JART" id="logo" />
+      <h1>JART — Registros</h1>
+    </div>
+
+    <!-- ✅ BOTÓN CERRAR SESIÓN -->
+    <button id="logout-btn" class="logout-btn">Cerrar Sesión</button>
+  </header>
+
+  <main class="container">
+
+    <!-- =================== CATÁLOGO =================== -->
+    <section class="catalogo">
+      <div class="cat-header">
+        <h2>Catálogo</h2>
+        <div>Total obras: <span id="total-obras">0</span></div>
+      </div>
+
+      <div id="obras-grid" class="grid grid-horizontal"></div>
+    </section>
+
+    <!-- =================== FACTURAS =================== -->
+    <section class="facturas">
+      <h2>Facturas</h2>
+
+      <div class="factura-form">
+
+        <!-- ========== DATOS CLIENTE ========== -->
+        <h3>Datos del cliente</h3>
+
+        <label>Nombre
+          <input id="cliente-nombre">
+        </label>
+
+        <label>Correo
+          <input id="cliente-correo" type="email">
+        </label>
+
+        <label>Fecha
+          <input id="factura-fecha" type="date">
+        </label>
+
+        <label>ID de factura
+          <input id="factura-id">
+        </label>
+
+        <!-- ========== SELECCIÓN DE OBRA ========== -->
+        <h3>Seleccionar obra del catálogo</h3>
+
+        <label>
+          <select id="select-obra"></select>
+        </label>
+
+        <!-- ========== REDES ✅ 3 LINKS CORRECTOS ========== -->
+        <h3>Redes</h3>
+
+        <input
+          id="redes"
+          value="TikTok: https://www.tiktok.com/@jart.oficial.cr?_r=1&_t=ZM-91q4aWiRukV, Instagram: https://www.instagram.com/jartcr?igsh=bGFncHU1NDhobnJl, Página Web: https://jart-official.vercel.app"
+        />
+
+        <!-- ========== ACCIONES ========== -->
+        <div class="actions">
+          <button id="btn-enviar">Enviar y Generar Factura</button>
+        </div>
+
+        <div class="meta">
+          Facturas enviadas: <span id="total-facturas">0</span>
+        </div>
+      </div>
+
+      <!-- ================= PREVIEW ================= -->
+      <div class="preview-area">
+        <h3>Previsualización</h3>
+
+        <div id="preview" class="invoice-card">
+
+          <!-- ===== HEADER FACTURA ===== -->
+          <div class="invoice-header">
+            <img id="preview-logo" class="logo" src="./assets/logo.png" alt="logo">
+            <div>
+              Fecha: <span id="pv-fecha">-</span><br>
+              ID: <span id="pv-id">-</span>
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- ===== CLIENTE ===== -->
+          <div>
+            <strong>Cliente:</strong> <span id="pv-nombre">-</span><br>
+            <strong>Correo:</strong> <span id="pv-correo">-</span>
+          </div>
+
+          <hr>
+
+          <!-- ===== OBRA ===== -->
+          <div>
+            <strong>ID Obra:</strong> <span id="pv-obra-id">-</span><br>
+            <strong>Título:</strong> <span id="pv-obra-titulo">-</span><br>
+            <strong>Descripción:</strong> <span id="pv-obra-desc">-</span><br>
+            <strong>Unidad:</strong> <span id="pv-obra-unidad">1</span><br>
+            <strong>Precio:</strong> ₡ <span id="pv-obra-precio">0.00</span>
+          </div>
+
+          <hr>
+
+          <!-- ===== TOTALES ===== -->
+          <div>
+            Total inicial: ₡ <span id="pv-total-inicial">0.00</span><br>
+            IVA 13%: ₡ <span id="pv-iva">0.00</span><br>
+            <strong>TOTAL FINAL: ₡ <span id="pv-total-final">0.00</span></strong>
+          </div>
+
+          <hr>
+
+          <!-- ===== REDES ===== -->
+          <div>
+            <strong>Redes:</strong>
+            <ul id="pv-redes"></ul>
+          </div>
+
+          <!-- ===== SELLO ===== -->
+          <hr>
+          <div style="text-align:center;">
+            <img id="sello-img" src="./assets/Sello.png" alt="Sello JART">
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ========== BOTÓN + ========== -->
+  <button id="btn-plus" class="plus-btn">+</button>
+
+  <!-- ========== PANEL OBRAS ========== -->
+  <div id="panel" class="panel">
+    <div class="panel-content">
+
+      <div class="panel-header">
+        <h3>Obras</h3>
+        <button id="close-panel">Cerrar ✕</button>
+      </div>
+
+      <div class="obra-form">
+
+        <label>ID de la obra
+          <input id="obra-id" placeholder="OB-001">
+        </label>
+
+        <label>Título
+          <input id="obra-titulo">
+        </label>
+
+        <label>Precio
+          <input id="obra-precio" type="number">
+        </label>
+
+        <label>Descripción
+          <textarea id="obra-desc"></textarea>
+        </label>
+
+        <label>
+          Imagen
+          <input id="obra-file" type="file" accept="image/*">
+        </label>
+
+        <button id="publicar-obra">Publicar</button>
+
+        <div id="preview-img-wrap"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ✅ JS PRINCIPAL -->
+  <script src="main.js" defer></script>
+
+</body>
+</html>

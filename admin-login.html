@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Acceso Administrador | JART</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✅ ESTILOS -->
+  <link rel="stylesheet" href="admin-login.css">
+
+  <!-- ✅ ICONO DE PESTAÑA (opcional) -->
+  <link rel="icon" href="assets/logo.png">
+</head>
+<body>
+
+  <!-- ✅ FONDO ANIMADO -->
+  <div class="bg-animado" id="fondo"></div>
+
+  <!-- ✅ CONTENEDOR CENTRAL -->
+  <div class="login-wrapper">
+
+    <div class="login-card">
+
+      <!-- ✅ LOGO -->
+      <img src="assets/logo.png" class="login-logo" alt="Logo JART">
+
+      <!-- ✅ TÍTULO -->
+      <h2>Acceso Administrador</h2>
+
+      <!-- ✅ CAMPO CORREO -->
+      <input 
+        type="email" 
+        id="email" 
+        placeholder="Correo del administrador"
+        autocomplete="email"
+        required
+      >
+
+      <!-- ✅ CAMPO CONTRASEÑA -->
+      <input 
+        type="password" 
+        id="password" 
+        placeholder="Contraseña"
+        autocomplete="current-password"
+        required
+      >
+
+      <!-- ✅ BOTÓN INGRESAR -->
+      <button id="loginBtn">Ingresar</button>
+
+      <!-- ✅ MENSAJES -->
+      <p id="msg"></p>
+
+    </div>
+
+  </div>
+
+  <!-- ✅ SCRIPT LOGIN -->
+  <script type="module" src="admin-login.js"></script>
+
+</body>
+</html>
